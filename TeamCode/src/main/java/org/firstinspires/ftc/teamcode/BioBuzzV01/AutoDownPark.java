@@ -77,7 +77,7 @@ public class AutoDownPark extends LinearOpMode {
         robot.shooter.nearV(voltage);
         robot.hood.on();//hood down
 //        Turn on intake
-        robot.turret.setturretpos(.85);
+        robot.turret.setturretpos(.9);
         //   delay 7 or April 7
         Set<Integer> targetTags = new HashSet<>(Arrays.asList(40, 41, 32, 33));
         timer.reset();

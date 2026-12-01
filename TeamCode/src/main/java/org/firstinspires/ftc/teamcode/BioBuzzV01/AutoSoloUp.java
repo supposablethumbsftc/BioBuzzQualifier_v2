@@ -176,6 +176,7 @@ public class AutoSoloUp extends LinearOpMode {
         robot.pause(500);
         robot.thumbz.block();
         robot.pause(500);
+
         robot.funnel.off();
 //                park/collect nectar
         Actions.runBlocking(

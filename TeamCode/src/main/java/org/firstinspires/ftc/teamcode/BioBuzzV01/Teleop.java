@@ -344,7 +344,7 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.46 * (1+ 0.04*(13.00
+            shootervelocity = 0.440 * (1+ 0.0425*(13.25
  - voltage));
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
