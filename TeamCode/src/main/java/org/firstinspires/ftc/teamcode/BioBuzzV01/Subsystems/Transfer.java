@@ -51,7 +51,11 @@ public class Transfer extends Subsystem {
         Transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         Transfer.setPower(-1);
     }
+    public void takein80() {
 
+        Transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        Transfer.setPower(.8);
+    }
     public void takein() {
 
             Transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -78,7 +82,7 @@ public class Transfer extends Subsystem {
 
                     initialized = true;
                 }
-                Transfer.setPower(.6);
+                Transfer.setPower(1);
                 return false;
             }
         };

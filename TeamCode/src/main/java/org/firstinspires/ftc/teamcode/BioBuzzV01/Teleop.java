@@ -34,6 +34,7 @@ public class Teleop extends OpMode {
     double SpeedFactor = 1;
     double StrafeSpeedFactor = 1;
     boolean firstLoop = true;
+    boolean StateMachine = false;
     boolean DetectPixelColor1 = false;
     boolean fieldCentric = true;
     double heading = 0;
@@ -301,7 +302,7 @@ public class Teleop extends OpMode {
 
     private void handleButtons() {
 //---------------------- ABXY commands-----
-        if (!gamepad2.x && !gamepad2.y){ //check if state machine buttons are pressed instead
+        if (!StateMachine){ //check if state machine buttons are pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
 //            } else if (gamepad1.b) {
@@ -428,22 +429,27 @@ public class Teleop extends OpMode {
 
 
     private void handleShooterStateMachine() {
-        if (gamepad2.x ) {
+        if (gamepad2.x && !StateMachine) {
+            StateMachine = true;
+        }
+        if (StateMachine){
             switch (shooterState) {
                 case SSM_START:
-                    robot.thumbz.open();
+                    //Idle
                     SM_Timer.reset();
                     shooterState = ShooterState.SSM_OPEN1;
                     break;
                 case SSM_OPEN1:
+                    //Stop Transfer
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
-                        robot.thumbz.block();
+                        robot.transfer.stop();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK1;
                     }
                     break;
                 case SSM_BLOCK1:
-                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
+                    // open the Thumbz
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
                         robot.thumbz.open();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_OPEN2;
@@ -451,43 +457,44 @@ public class Teleop extends OpMode {
 
                     break;
                 case SSM_OPEN2:
-                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
-                        robot.thumbz.block();
+                    // Shoot
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time2_ms) {
+                        robot.transfer.takein();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK2;
                     }
                     break;
                 case SSM_BLOCK2:
-                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
-                        robot.thumbz.open();
+                    // Stop Shooting
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time2_ms) {
+                        robot.thumbz.block();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_OPEN3;
                     }
 
                     break;
                 case SSM_OPEN3:
-                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
-                        robot.thumbz.block();
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time3_ms) {
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK3;
                     }
                     break;
                 case SSM_BLOCK3:
-                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
-                        robot.thumbz.open();
+                    if ( SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time3_ms) {
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_START;
+                        StateMachine = false;
                     }
 
                     break;
                 default:
                     shooterState = ShooterState.SSM_START;
             }
-        } else {
-            shooterState = ShooterState.SSM_START;
+        }
+
         }
     }
 
-}
+
 
 
