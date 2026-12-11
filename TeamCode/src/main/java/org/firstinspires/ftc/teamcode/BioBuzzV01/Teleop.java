@@ -45,6 +45,8 @@ public class Teleop extends OpMode {
     boolean shooter_is_on = false;
     boolean shooter_is_on_low = false;
     boolean shooter_is_on_high = false;
+    boolean bangbang = false;
+    double targetvel = 0;
 
     boolean intake_is_on = false;
     boolean transfer_is_on = false;
@@ -305,6 +307,10 @@ public class Teleop extends OpMode {
         if (!StateMachine){ //check if state machine buttons are pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
+                 if (!bangbang){
+                     bangbang = true;
+                     targetvel = robot.shooter.getVelocity();
+                 }
 //            } else if (gamepad1.b) {
 //                 robot.cookie.ballright();
 //            } else if (gamepad1.x) {
@@ -319,6 +325,9 @@ public class Teleop extends OpMode {
    //              robot.cookie.ballalmostleft();
              } else{
                  robot.thumbz.block();
+                 if (bangbang){
+                     bangbang = false;
+                 }
 
             }
         }
@@ -356,6 +365,12 @@ public class Teleop extends OpMode {
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_high = true;
+        } else if (bangbang) {
+            if (robot.shooter.getVelocity()> targetvel){
+                robot.shooter.setVelocity(.4);
+            } else {
+                robot.shooter.setVelocity(1);
+            }
         }
     }
     private void handleLift() {
@@ -428,6 +443,7 @@ public class Teleop extends OpMode {
     }
 
 
+    // new stop the transfer and fire all in a bunch state machine
     private void handleShooterStateMachine() {
         if (gamepad2.x && !StateMachine) {
             StateMachine = true;
@@ -493,6 +509,70 @@ public class Teleop extends OpMode {
         }
 
         }
+
+        /*
+    // original multi-fire state machine
+    private void handleShooterStateMachine() {
+        if (gamepad2.x ) {
+            switch (shooterState) {
+                case SSM_START:
+                    robot.thumbz.open();
+                    SM_Timer.reset();
+                    shooterState = ShooterState.SSM_OPEN1;
+                    break;
+                case SSM_OPEN1:
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
+                        robot.thumbz.block();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_BLOCK1;
+                    }
+                    break;
+                case SSM_BLOCK1:
+                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
+                        robot.thumbz.open();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_OPEN2;
+                    }
+
+                    break;
+                case SSM_OPEN2:
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
+                        robot.thumbz.block();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_BLOCK2;
+                    }
+                    break;
+                case SSM_BLOCK2:
+                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
+                        robot.thumbz.open();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_OPEN3;
+                    }
+
+                    break;
+                case SSM_OPEN3:
+                    if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
+                        robot.thumbz.block();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_BLOCK3;
+                    }
+                    break;
+                case SSM_BLOCK3:
+                    if (gamepad2.x && SM_Timer.milliseconds() >= robot.thumbz.thumbz_near_block_time1_ms) {
+                        robot.thumbz.open();
+                        SM_Timer.reset();
+                        shooterState = ShooterState.SSM_START;
+                    }
+
+                    break;
+                default:
+                    shooterState = ShooterState.SSM_START;
+            }
+        } else {
+            shooterState = ShooterState.SSM_START;
+        }
+    }*/
+
     }
 
 
