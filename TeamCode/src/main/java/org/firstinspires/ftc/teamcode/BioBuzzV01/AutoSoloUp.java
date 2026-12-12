@@ -59,13 +59,16 @@ public class AutoSoloUp extends LinearOpMode {
         // Pause - 3 sec
         //  Turn on shooter in overshoot to start ramping up
         voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
-        robot.shooter.nearV(voltage);
+        robot.shooter.setVelocity(1);
         robot.hood.on();//hood down
 //        Turn on intake
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
-        robot.pause(4000);
+        robot.pause(2000);
+        robot.shooter.nearV(voltage);
+        robot.pause(2000);
+
         // shoot four pollen
         robot.thumbz.open();
         robot.pause(70);

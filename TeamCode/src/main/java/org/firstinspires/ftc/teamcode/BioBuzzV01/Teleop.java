@@ -347,7 +347,7 @@ public class Teleop extends OpMode {
             shooter_is_on = true;
             shooter_is_on_low = false;
             shooter_is_on_high = false;
-        }else if (gamepad1.dpad_right&&(shootervelocity < 0.99)) {
+        } else if (gamepad1.dpad_right&&(shootervelocity < 0.99)) {
             shootervelocity = shootervelocity + .001;
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
@@ -366,12 +366,15 @@ public class Teleop extends OpMode {
             shooter_is_on = true;
             shooter_is_on_high = true;
         } else if (bangbang) {
-            if (robot.shooter.getVelocity()> targetvel){
+            if (robot.shooter.getVelocity() > targetvel){
                 robot.shooter.setVelocity(.4);
-            } else {
+            } else { //<= targetvel
                 robot.shooter.setVelocity(1);
             }
+        } else { // !bangbang
+            robot.shooter.setVelocity(shootervelocity);
         }
+
     }
     private void handleLift() {
         if (gamepad1.right_trigger>.05 && gamepad2.right_trigger>.05) {
@@ -475,7 +478,7 @@ public class Teleop extends OpMode {
                 case SSM_OPEN2:
                     // Shoot
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time2_ms) {
-                        robot.transfer.takein();
+                        robot.transfer.takein80();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK2;
                     }
@@ -492,6 +495,7 @@ public class Teleop extends OpMode {
                 case SSM_OPEN3:
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time3_ms) {
                         SM_Timer.reset();
+                        robot.transfer.takein80();
                         shooterState = ShooterState.SSM_BLOCK3;
                     }
                     break;
