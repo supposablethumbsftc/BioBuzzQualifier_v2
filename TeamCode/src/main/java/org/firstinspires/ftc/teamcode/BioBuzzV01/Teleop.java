@@ -95,7 +95,7 @@ public class Teleop extends OpMode {
                 break;
             }
         }
-
+        voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
         if (controlHub == null) {
             telemetry.addLine("ERROR: Control Hub not found!");
             telemetry.update();
@@ -125,7 +125,7 @@ public class Teleop extends OpMode {
         handleShooter();
         handleFunnel();
         handleShooterStateMachine();
-        voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
+        //voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
     }
 
 
@@ -304,7 +304,8 @@ public class Teleop extends OpMode {
 
     private void handleButtons() {
 //---------------------- ABXY commands-----
-        if (!StateMachine){ //check if state machine buttons are pressed instead
+//        if (!StateMachine){ //check if state machine active
+        if (!gamepad2.x){ //check if state machine button is pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
                  if (!bangbang){
@@ -342,19 +343,19 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         }else if (gamepad1.dpad_left&&(shootervelocity > .01)) {
-            shootervelocity = shootervelocity - .001;
+            shootervelocity = shootervelocity - .00025;
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_right&&(shootervelocity < 0.99)) {
-            shootervelocity = shootervelocity + .001;
+            shootervelocity = shootervelocity + .00025;
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.440 * (1+ 0.0425*(13.25
+            shootervelocity = 0.28 * (1+ 0.0425*(13.25
  - voltage));
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
@@ -367,7 +368,7 @@ public class Teleop extends OpMode {
             shooter_is_on_high = true;
         } else if (bangbang) {
             if (robot.shooter.getVelocity() > targetvel){
-                robot.shooter.setVelocity(.4);
+                robot.shooter.setVelocity(.2);
             } else { //<= targetvel
                 robot.shooter.setVelocity(1);
             }
@@ -445,7 +446,7 @@ public class Teleop extends OpMode {
         }
     }
 
-
+    /*
     // new stop the transfer and fire all in a bunch state machine
     private void handleShooterStateMachine() {
         if (gamepad2.x && !StateMachine) {
@@ -478,7 +479,7 @@ public class Teleop extends OpMode {
                 case SSM_OPEN2:
                     // Shoot
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time2_ms) {
-                        robot.transfer.takein80();
+                        robot.transfer.takein();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK2;
                     }
@@ -495,7 +496,6 @@ public class Teleop extends OpMode {
                 case SSM_OPEN3:
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time3_ms) {
                         SM_Timer.reset();
-                        robot.transfer.takein80();
                         shooterState = ShooterState.SSM_BLOCK3;
                     }
                     break;
@@ -513,8 +513,8 @@ public class Teleop extends OpMode {
         }
 
         }
+*/
 
-        /*
     // original multi-fire state machine
     private void handleShooterStateMachine() {
         if (gamepad2.x ) {
@@ -575,7 +575,7 @@ public class Teleop extends OpMode {
         } else {
             shooterState = ShooterState.SSM_START;
         }
-    }*/
+    }
 
     }
 

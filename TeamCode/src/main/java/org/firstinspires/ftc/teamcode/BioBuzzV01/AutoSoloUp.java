@@ -65,9 +65,9 @@ public class AutoSoloUp extends LinearOpMode {
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
-        robot.pause(2000);
+        robot.pause(3000);
         robot.shooter.nearV(voltage);
-        robot.pause(2000);
+        robot.pause(1000);
 
         // shoot four pollen
         robot.thumbz.open();
