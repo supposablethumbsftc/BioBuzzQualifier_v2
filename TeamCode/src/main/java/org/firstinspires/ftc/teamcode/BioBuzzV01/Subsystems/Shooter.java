@@ -70,7 +70,7 @@ public double TicksPerRev;
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //        Shooter.setPower(.7);
-        Shooter.setVelocity(0.7*2800* (1+ 0.04*(13.00
+        Shooter.setVelocity(0.7*2800* (1+ 0.05*(12.75
  - voltage)), AngleUnit.DEGREES);
     }
     public void overshootfar() {
@@ -83,7 +83,7 @@ public double TicksPerRev;
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //        Shooter.setPower(.7);
-        Shooter.setVelocity(0.7*2800* (1+ 0.04*(13.25 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.7*2800* (1+ 0.05*(12.75 - voltage)), AngleUnit.DEGREES);
     }
     public void far() {
 
@@ -94,7 +94,7 @@ public double TicksPerRev;
     public void overshootnearV(double voltage) {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.28 *2800* (1+ 0.0375*(13.5 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.28 *2800* (1+ 0.05*(12.75 - voltage)), AngleUnit.DEGREES);
     }
     public void overshootnear() {
 
@@ -115,7 +115,7 @@ public double TicksPerRev;
     public void nearV(double voltage) {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.28 *2800* (1+ 0.0425*(13.25 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.28 *2800* (1+ 0.05*(12.75 - voltage)), AngleUnit.DEGREES);
     }
 
     public void near() {

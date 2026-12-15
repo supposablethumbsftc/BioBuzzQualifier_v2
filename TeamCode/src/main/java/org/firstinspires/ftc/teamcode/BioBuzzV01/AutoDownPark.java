@@ -167,21 +167,34 @@ public class AutoDownPark extends LinearOpMode {
 
         //                flower x=8, y=6, -90
 
-        robot.funnel.on();
+
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                         // .splineToLinearHeading(new Pose2d(0,-4,Math.toRadians(0)), Math.toRadians(90))
-                        .splineToLinearHeading(new Pose2d(17, 12, Math.toRadians(-90)), Math.toRadians(45))
-                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
+                        .splineToLinearHeading(new Pose2d(0, 14, Math.toRadians(-90)), Math.toRadians(45))
+//                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
                         .build());
+
+            robot.funnel.on();
+            Actions.runBlocking(
+                    boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
+                            // .splineToLinearHeading(new Pose2d(0,-4,Math.toRadians(0)), Math.toRadians(90))
+                            .splineToLinearHeading(new Pose2d(17, 14, Math.toRadians(-90)), Math.toRadians(45))
+                            .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
+                            .build());
         robot.pause(4000);
 
         //        return to shoot
-        robot.funnel.off();
 
+            Actions.runBlocking(
+                    boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
+                            .splineToLinearHeading(new Pose2d(0, 14, Math.toRadians(-90)), Math.toRadians(45))
+                            .build());
+            robot.funnel.off();
 //                far shot
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
+//                        .splineToLinearHeading(new Pose2d(17, 12, Math.toRadians(-90)), Math.toRadians(45))
                         .splineToLinearHeading(new Pose2d(0, 0, Math.toRadians(0)), Math.toRadians(180))
                         .build());
         robot.shooter.nearV(voltage);
@@ -214,7 +227,7 @@ public class AutoDownPark extends LinearOpMode {
             robot.pause(500);
         robot.shooter.stop();
     }
-        robot.funnel.off();
+
 
          //        park/collect nectar
 

@@ -48,7 +48,8 @@ public class Teleop extends OpMode {
     boolean bangbang = false;
     double targetvel = 0;
 
-    boolean intake_is_on = false;
+    boolean intake_is_in = false;
+    boolean intake_is_out = false;
     boolean transfer_is_on = false;
     double turretoffset = 0;
     double shootervelocity = 0;
@@ -274,11 +275,11 @@ public class Teleop extends OpMode {
                 telemetry.addData("Limelight", "No data available");
                 // hold position
             }
-        } else if (gamepad1.x && turretPos < 0.99) {
+        } else if (gamepad2.left_trigger > 0.05 && turretPos < 0.99) {
             turretPos = turretPos+0.005;
             robot.turret.setturretpos(turretPos);
 //                 robot.cookie.ballleft();
-        } else if (gamepad1.b && turretPos > 0.01) {
+        } else if (gamepad2.right_trigger > 0.05 && turretPos > 0.01) {
             turretPos = turretPos-.005;
             robot.turret.setturretpos(turretPos);
         } else if (gamepad1.y) {
@@ -308,7 +309,8 @@ public class Teleop extends OpMode {
         if (!gamepad2.x){ //check if state machine button is pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
-                 if (!bangbang){
+                voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
+                if (!bangbang){
                      bangbang = true;
                      targetvel = robot.shooter.getVelocity();
                  }
@@ -338,7 +340,7 @@ public class Teleop extends OpMode {
     private void handleShooter() {
         if ((gamepad1.y) && shooter_is_on) {
             shootervelocity = 0;
-            robot.shooter.setVelocity(shootervelocity);
+//            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = false;
             shooter_is_on_low = false;
             shooter_is_on_high = false;
@@ -350,32 +352,30 @@ public class Teleop extends OpMode {
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_right&&(shootervelocity < 0.99)) {
             shootervelocity = shootervelocity + .00025;
-            robot.shooter.setVelocity(shootervelocity);
+//            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.28 * (1+ 0.0425*(13.25
- - voltage));
-            robot.shooter.setVelocity(shootervelocity);
+            shootervelocity = 0.28;// * (1+ 0.05*(12.75 - voltage));
+//            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
         } else if (gamepad1.dpad_up||shooter_is_on_high) {
-            shootervelocity = 0.7* (1+ 0.04*(13.00
- - voltage));
-            robot.shooter.setVelocity(shootervelocity);
+            shootervelocity = 0.7;// * (1+ 0.05*(12.75 - voltage));
+//            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_high = true;
-        } else if (bangbang) {
+        }
+         if (bangbang) {
             if (robot.shooter.getVelocity() > targetvel){
                 robot.shooter.setVelocity(.2);
             } else { //<= targetvel
                 robot.shooter.setVelocity(1);
             }
         } else { // !bangbang
-            robot.shooter.setVelocity(shootervelocity);
-        }
-
+             robot.shooter.setVelocity(shootervelocity * (1 + 0.05 * (12.75 - voltage)));
+         }
     }
     private void handleLift() {
         if (gamepad1.right_trigger>.05 && gamepad2.right_trigger>.05) {
@@ -405,14 +405,23 @@ public class Teleop extends OpMode {
 //if ((gamepad1.left_bumper && gamepad1.right_bumper) && intake_is_on) {
     if (gamepad1.left_bumper && gamepad1.right_bumper) {
             robot.intake.stop();
-            intake_is_on = false;
+            intake_is_in = false;
+        intake_is_out = false;
         } else if (gamepad1.left_bumper) {
             robot.intake.takeout();
-            intake_is_on = true;
+            intake_is_out = true;
         } else if (gamepad1.right_bumper) {
             robot.intake.takein();
-            intake_is_on = true;
+            intake_is_in = true;
+        } else if (gamepad1.b){
+            robot.intake.takeout();
+    }else{
+        if (intake_is_in){
+            robot.intake.takein();
+        }else if (intake_is_out){
+            robot.intake.takeout();
         }
+    }
 
     }
     private void handleTransfer() {
@@ -420,10 +429,10 @@ public class Teleop extends OpMode {
 //if ((gamepad1.left_bumper && gamepad1.right_bumper) && intake_is_on) {
         if (gamepad1.left_bumper && gamepad1.right_bumper) {
             robot.transfer.stop();
-            intake_is_on = false;
+            transfer_is_on = false;
         } else if (gamepad1.left_bumper) {
             robot.transfer.takeout();
-            intake_is_on = true;
+            transfer_is_on = true;
         } else if (gamepad1.right_bumper) {
             robot.transfer.takein();
             transfer_is_on = true;
@@ -541,6 +550,7 @@ public class Teleop extends OpMode {
                     break;
                 case SSM_OPEN2:
                     if (SM_Timer.milliseconds() >= robot.thumbz.thumbz_open_time1_ms) {
+                        voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
                         robot.thumbz.block();
                         SM_Timer.reset();
                         shooterState = ShooterState.SSM_BLOCK2;
