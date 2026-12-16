@@ -74,35 +74,41 @@ public class AutoDuoUp extends LinearOpMode {
         robot.shooter.setVelocity(1);
         robot.hood.on();//hood down
 //        Turn on intake
+        //shooter
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
         robot.pause(3000);
         robot.shooter.nearV(voltage);
         robot.pause(1000);
-// shoot four pollen
         robot.thumbz.open();
-        robot.pause(70);
+        robot.pause(2000);
         robot.thumbz.block();
-        robot.pause(400);
-        robot.thumbz.open();
-        robot.pause(70);
-        robot.thumbz.block();
-        robot.pause(400);
-        robot.thumbz.open();
-        robot.pause(70);
-        robot.thumbz.block();
-        robot.pause(400);
-        robot.thumbz.open();
-        robot.pause(70);
-        robot.thumbz.block();
-        robot.pause(400);
+        robot.pause(500);
 
-        //try again if stuck
-        robot.thumbz.open();
-        robot.pause(500);
-        robot.thumbz.block();
-        robot.pause(500);
+//// shoot four pollen
+//        robot.thumbz.open();
+//        robot.pause(70);
+//        robot.thumbz.block();
+//        robot.pause(400);
+//        robot.thumbz.open();
+//        robot.pause(70);
+//        robot.thumbz.block();
+//        robot.pause(400);
+//        robot.thumbz.open();
+//        robot.pause(70);
+//        robot.thumbz.block();
+//        robot.pause(400);
+//        robot.thumbz.open();
+//        robot.pause(70);
+//        robot.thumbz.block();
+//        robot.pause(400);
+//
+//        //try again if stuck
+//        robot.thumbz.open();
+//        robot.pause(500);
+//        robot.thumbz.block();
+//        robot.pause(500);
 
        // robot.shooter.stop();
         robot.turret.setturretpos(.5);
@@ -153,35 +159,40 @@ public class AutoDuoUp extends LinearOpMode {
                 robot.turret.setturretpos(0.01);
                 robot.pause(1000);
                 //        shoot
-
-
+                robot.shooter.nearV(voltage);
+                robot.pause(1000);
                 robot.thumbz.open();
-
                 robot.pause(2000);
-                // shoot four pollen
-                robot.thumbz.open();
-                robot.pause(70);
                 robot.thumbz.block();
-                robot.pause(400);
-                robot.thumbz.open();
-                robot.pause(70);
-                robot.thumbz.block();
-                robot.pause(400);
-                robot.thumbz.open();
-                robot.pause(70);
-                robot.thumbz.block();
-                robot.pause(400);
-                robot.thumbz.open();
-                robot.pause(70);
-                robot.thumbz.block();
-                robot.pause(400);
+                robot.pause(500);
 
-                //try again if stuck
-                robot.thumbz.open();
-                robot.pause(500);
-                robot.thumbz.block();
-                robot.pause(500);
-               // robot.shooter.stop();
+//                robot.thumbz.open();
+//
+//                robot.pause(2000);
+//                // shoot four pollen
+//                robot.thumbz.open();
+//                robot.pause(70);
+//                robot.thumbz.block();
+//                robot.pause(400);
+//                robot.thumbz.open();
+//                robot.pause(70);
+//                robot.thumbz.block();
+//                robot.pause(400);
+//                robot.thumbz.open();
+//                robot.pause(70);
+//                robot.thumbz.block();
+//                robot.pause(400);
+//                robot.thumbz.open();
+//                robot.pause(70);
+//                robot.thumbz.block();
+//                robot.pause(400);
+//
+//                //try again if stuck
+//                robot.thumbz.open();
+//                robot.pause(500);
+//                robot.thumbz.block();
+//                robot.pause(500);
+//               // robot.shooter.stop();
             }
 
             //Parking

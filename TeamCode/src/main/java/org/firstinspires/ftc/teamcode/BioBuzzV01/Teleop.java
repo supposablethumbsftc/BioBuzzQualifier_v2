@@ -200,11 +200,11 @@ public class Teleop extends OpMode {
                         telemetry.addData("Calculated distance","Distance %.4f", distance);
                         telemetry.addData("turret offset","turrent offset %.2f",turretoffset);
                         if (gamepad2.dpad_right && (AprilTagID == 31 || AprilTagID == 32 || AprilTagID == 35 || AprilTagID == 36)) {  //red right goal
-//                            if (gamepad2.dpad_up) {
-//                                shootervelocity = 0.24 * (1+ 0.04*(13.00- voltage)) * (1 + 0.0025 * (distance - 42));
+                            if (gamepad2.dpad_up) {
+                                shootervelocity = 0.29 * (1 + 0.0025 * (distance - 140));
 //                                telemetry.addData("Shooter", "Velocity %.4f", shootervelocity);
 //                                robot.shooter.setVelocity(shootervelocity);
-//                            }
+                            }
                             if (gamepad2.right_bumper) {
                                 turretoffset = -3;
                             } else if (gamepad2.left_bumper) {
@@ -213,13 +213,13 @@ public class Teleop extends OpMode {
                                 turretoffset = 0;
                             }
                             telemetry.addData("Limelight", "Red tag detected");
-                            if (AprilTagTx > turretoffset + .5) {
+                            if (AprilTagTx > turretoffset + .25) {
                                 turretPos = turretPos - Math.abs((AprilTagTx-turretoffset)*0.00025);
                                     if (turretPos < .01) {
                                         turretPos=0.01;
                                     }
                                 robot.turret.setturretpos(turretPos); // turn turret Right
-                            } else if (AprilTagTx < turretoffset -0.5) {
+                            } else if (AprilTagTx < turretoffset -0.25) {
                                 turretPos = turretPos +  Math.abs((AprilTagTx-turretoffset)*0.00025);
                                 if (turretPos > .99) {
                                     turretPos=0.99;
@@ -230,11 +230,11 @@ public class Teleop extends OpMode {
                                 // hold position
                             }
                         } else if (gamepad2.dpad_left && (AprilTagID == 44 || AprilTagID == 43 || AprilTagID == 40 || AprilTagID == 39)) { //blue left goal
-//                            if (gamepad2.dpad_up) {
-//                                shootervelocity = 0.24 * (1 + 0.02 * (13.5 - voltage)) * (1 + 0.0025 * (distance - 42));
+                            if (gamepad2.dpad_up) {
+                                shootervelocity = 0.29 * (1 + 0.0025 * (distance - 140));
 //                                telemetry.addData("Shooter", "Velocity %.4f", shootervelocity);
 //                                robot.shooter.setVelocity(shootervelocity);
-//                            }
+                            }
                             if (gamepad2.right_bumper) {
                                 turretoffset = 3;
                             } else if (gamepad2.left_bumper) {
@@ -243,13 +243,13 @@ public class Teleop extends OpMode {
                                 turretoffset = 0;
                             }
                             telemetry.addData("Limelight", "Blue tag detected");
-                            if (AprilTagTx > turretoffset + .5) {
+                            if (AprilTagTx > turretoffset + .25) {
                                 turretPos = turretPos -  Math.abs((AprilTagTx-turretoffset)*0.00025);
                                 if (turretPos < .01) {
                                     turretPos=0.01;
                                 }
                                 robot.turret.setturretpos(turretPos); // turn turret Right
-                            } else if (AprilTagTx < turretoffset-0.5) {
+                            } else if (AprilTagTx < turretoffset-0.25) {
                                 turretPos = turretPos +  Math.abs((AprilTagTx-turretoffset)*0.00025);
                                 if (turretPos > .99) {
                                     turretPos=0.99;
@@ -338,13 +338,14 @@ public class Teleop extends OpMode {
     }
 
     private void handleShooter() {
-        if ((gamepad1.y) && shooter_is_on) {
-            shootervelocity = 0;
-//            robot.shooter.setVelocity(shootervelocity);
-            shooter_is_on = false;
-            shooter_is_on_low = false;
-            shooter_is_on_high = false;
-        }else if (gamepad1.dpad_left&&(shootervelocity > .01)) {
+//        if ((gamepad1.y) && shooter_is_on) {
+//            shootervelocity = 0;
+////            robot.shooter.setVelocity(shootervelocity);
+//            shooter_is_on = false;
+//            shooter_is_on_low = false;
+//            shooter_is_on_high = false;
+//        }else if (gamepad1.dpad_left&&(shootervelocity > .01)) {
+        if (gamepad1.dpad_left&&(shootervelocity > .01)) {
             shootervelocity = shootervelocity - .00025;
             robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
@@ -357,7 +358,7 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.28;// * (1+ 0.05*(12.75 - voltage));
+            shootervelocity = 0.29;// * (1+ 0.05*(12.75 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
@@ -374,7 +375,8 @@ public class Teleop extends OpMode {
                 robot.shooter.setVelocity(1);
             }
         } else { // !bangbang
-             robot.shooter.setVelocity(shootervelocity * (1 + 0.05 * (12.75 - voltage)));
+             robot.shooter.setVelocity(shootervelocity * (1 + 0.04 * (12.75 - voltage)));
+             robot.shooter.setVelocity(shootervelocity);
          }
     }
     private void handleLift() {
@@ -394,6 +396,7 @@ public class Teleop extends OpMode {
     private void handleTelemetry() {
       //  telemetry.addData("Lift Position",robot.lift.currentLiftPosition );
           telemetry.addData("shooter velocity",shootervelocity );
+          telemetry.addData("distance",distance );
           telemetry.addData("Control Hub Voltage", "%.2f V", voltage);
           telemetry.addData("turretPos",turretPos );
           telemetry.addData("Voltage:", voltage);

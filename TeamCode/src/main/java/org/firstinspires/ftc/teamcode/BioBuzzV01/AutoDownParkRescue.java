@@ -141,28 +141,37 @@ public class AutoDownParkRescue extends LinearOpMode {
 //Turn on intake
 
             // shoot four pollen
+            //        shoot
+            robot.shooter.nearV(voltage);
+            robot.pause(1000);
             robot.thumbz.open();
-            robot.pause(70);
+            robot.pause(2000);
             robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
+            robot.pause(500);
 
-            //try again if stuck
-            robot.thumbz.open();
-            robot.pause(500);
-            robot.thumbz.block();
-            robot.pause(500);
+
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//
+//            //try again if stuck
+//            robot.thumbz.open();
+//            robot.pause(500);
+//            robot.thumbz.block();
+//            robot.pause(500);
         //robot.shooter.stop();
         //  robot.turret.setturretpos(.5);
 
@@ -190,28 +199,37 @@ public class AutoDownParkRescue extends LinearOpMode {
         robot.turret.setturretpos(.99);
         robot.pause(1000);
             // shoot four pollen
+            //        shoot
+            robot.shooter.nearV(voltage);
+            robot.pause(1000);
             robot.thumbz.open();
-            robot.pause(70);
+            robot.pause(2000);
             robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
+            robot.pause(500);
 
-            //try again if stuck
-            robot.thumbz.open();
-            robot.pause(500);
-            robot.thumbz.block();
-            robot.pause(500);
+
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//
+//            //try again if stuck
+//            robot.thumbz.open();
+//            robot.pause(500);
+//            robot.thumbz.block();
+//            robot.pause(500);
         robot.shooter.stop();
         //park and collect nectar
 
@@ -253,28 +271,37 @@ public class AutoDownParkRescue extends LinearOpMode {
 
 
             // shoot four pollen
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
-            robot.thumbz.open();
-            robot.pause(70);
-            robot.thumbz.block();
-            robot.pause(400);
 
-            //try again if stuck
+            //        shoot
+            robot.shooter.nearV(voltage);
+            robot.pause(1000);
             robot.thumbz.open();
-            robot.pause(500);
+            robot.pause(2000);
             robot.thumbz.block();
             robot.pause(500);
+
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//            robot.thumbz.open();
+//            robot.pause(70);
+//            robot.thumbz.block();
+//            robot.pause(400);
+//
+//            //try again if stuck
+//            robot.thumbz.open();
+//            robot.pause(500);
+//            robot.thumbz.block();
+//            robot.pause(500);
             robot.shooter.stop();
 
 
