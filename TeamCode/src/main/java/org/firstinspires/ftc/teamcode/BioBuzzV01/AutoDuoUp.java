@@ -25,6 +25,7 @@ public class AutoDuoUp extends LinearOpMode {
     //    public boolean firstLoop;
     public CSRobotV01 robot;
     public ElapsedTime timer;
+    double targetvel = 0;
     private LynxModule controlHub;
     public double voltage = 0;
     MatchInformation matchInfo;
@@ -81,8 +82,15 @@ public class AutoDuoUp extends LinearOpMode {
         robot.pause(3000);
         robot.shooter.nearV(voltage);
         robot.pause(1000);
+        targetvel = robot.shooter.getVelocity();
+        timer.reset();
         robot.thumbz.open();
-        robot.pause(2000);
+        while (timer.milliseconds() < 2000) {
+            if (robot.shooter.getVelocity() > targetvel) {
+                robot.shooter.setVelocity(.2);
+            } else { //<= targetvel
+                robot.shooter.setVelocity(1);
+            }    }
         robot.thumbz.block();
         robot.pause(500);
 
@@ -161,8 +169,15 @@ public class AutoDuoUp extends LinearOpMode {
                 //        shoot
                 robot.shooter.nearV(voltage);
                 robot.pause(1000);
+                targetvel = robot.shooter.getVelocity();
+                timer.reset();
                 robot.thumbz.open();
-                robot.pause(2000);
+                while (timer.milliseconds() < 2000) {
+                    if (robot.shooter.getVelocity() > targetvel) {
+                        robot.shooter.setVelocity(.2);
+                    } else { //<= targetvel
+                        robot.shooter.setVelocity(1);
+                    }    }
                 robot.thumbz.block();
                 robot.pause(500);
 

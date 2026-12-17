@@ -194,7 +194,7 @@ public class AutoDownParkRescue extends LinearOpMode {
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                         .splineToLinearHeading(new Pose2d(0, 0, Math.toRadians(0)), Math.toRadians(180))
                         .build());
-        robot.shooter.nearV(voltage);
+            robot.shooter.nearV(voltage);
 
         robot.turret.setturretpos(.99);
         robot.pause(1000);

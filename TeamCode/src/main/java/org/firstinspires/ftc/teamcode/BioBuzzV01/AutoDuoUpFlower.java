@@ -28,6 +28,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
     public ElapsedTime timer;
     private LynxModule controlHub;
     public double voltage = 0;
+    ElapsedTime Bang_Timer = new ElapsedTime();
     MatchInformation matchInfo;
 
     @Override
@@ -66,6 +67,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
 //        Up – Duo
 //        Assume working with partner that starts in down position and can score/tip goal back
 //--------------------------------------------------------------------------
+
 //                shoot
         //Turn on shooter motor
         //Open Blockers
@@ -200,7 +202,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
         robot.funnel.on();
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(40, -40, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(46, -40, Math.toRadians(0)), Math.toRadians(-45))
 //                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
                         .build());
         robot.pause(4000);
@@ -209,9 +211,10 @@ public class AutoDuoUpFlower extends LinearOpMode {
 
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(0, 0, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(0, 0, Math.toRadians(0)), Math.toRadians(135))
                         .build());
         robot.funnel.off();
+        /*
 //                shoot
 
         robot.shooter.nearV(voltage);
@@ -221,6 +224,8 @@ public class AutoDuoUpFlower extends LinearOpMode {
         robot.thumbz.block();
         robot.pause(500);
         robot.shooter.nearV(voltage);
+        */
+         */
             //Parking
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())

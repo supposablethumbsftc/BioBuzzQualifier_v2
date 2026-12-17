@@ -309,7 +309,7 @@ public class Teleop extends OpMode {
         if (!gamepad2.x){ //check if state machine button is pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
-                voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
+//                voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
                 if (!bangbang){
                      bangbang = true;
                      targetvel = robot.shooter.getVelocity();
@@ -358,7 +358,7 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.29;// * (1+ 0.05*(12.75 - voltage));
+            shootervelocity = 0.285;// * (1+ 0.05*(12.75 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
@@ -376,7 +376,7 @@ public class Teleop extends OpMode {
             }
         } else { // !bangbang
              robot.shooter.setVelocity(shootervelocity * (1 + 0.04 * (12.75 - voltage)));
-             robot.shooter.setVelocity(shootervelocity);
+             //robot.shooter.setVelocity(shootervelocity);
          }
     }
     private void handleLift() {
