@@ -185,6 +185,8 @@ public class AutoDownPark extends LinearOpMode {
 
             //                flower x=8, y=6, -90
         }
+        robot.intake.takein();
+        robot.transfer.takein();
 
                 Actions.runBlocking(
                         boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())

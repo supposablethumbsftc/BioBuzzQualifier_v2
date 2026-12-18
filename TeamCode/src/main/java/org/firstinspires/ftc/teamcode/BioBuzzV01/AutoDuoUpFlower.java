@@ -249,7 +249,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                             .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
-                            .splineToLinearHeading(new Pose2d(24, -90, Math.toRadians(0)), Math.toRadians(-90))
+//                            .splineToLinearHeading(new Pose2d(24, -94, Math.toRadians(0)), Math.toRadians(-90))
                             .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(-90))
                             .splineToLinearHeading(new Pose2d(48, -90, Math.toRadians(0)), Math.toRadians(0))
                             .splineToLinearHeading(new Pose2d(45, -90, Math.toRadians(0)), Math.toRadians(180))

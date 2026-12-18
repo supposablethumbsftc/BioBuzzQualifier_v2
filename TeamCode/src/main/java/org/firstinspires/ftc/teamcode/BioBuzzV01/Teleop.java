@@ -309,7 +309,7 @@ public class Teleop extends OpMode {
         if (!gamepad2.x){ //check if state machine button is pressed instead
             if (gamepad1.a) {
                  robot.thumbz.open();
-//                voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
+                voltage = controlHub.getInputVoltage(VoltageUnit.VOLTS);
                 if (!bangbang){
                      bangbang = true;
                      targetvel = robot.shooter.getVelocity();
@@ -358,12 +358,12 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.275;// * (1+ 0.05*(11.30 - voltage));
+            shootervelocity = 0.280;// * (1+ 0.05*(12.00 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
         } else if (gamepad1.dpad_up||shooter_is_on_high) {
-            shootervelocity = 0.7;// * (1+ 0.05*(11.30 - voltage));
+            shootervelocity = 0.7;// * (1+ 0.05*(12.00 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_high = true;
@@ -375,7 +375,7 @@ public class Teleop extends OpMode {
                 robot.shooter.setVelocity(1);
             }
         } else { // !bangbang
-             robot.shooter.setVelocity(shootervelocity * (1 + 0.04 * (11.30 - voltage)));
+             robot.shooter.setVelocity(shootervelocity * (1 + 0.025 * (12.00 - voltage)));
 //             robot.shooter.setVelocity(shootervelocity);
          }
     }
@@ -396,7 +396,7 @@ public class Teleop extends OpMode {
     private void handleTelemetry() {
       //  telemetry.addData("Lift Position",robot.lift.currentLiftPosition );
           telemetry.addData("shooter velocity",shootervelocity );
-        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.04 * (11.30 - voltage)));
+        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.025 * (12.00 - voltage)));
           telemetry.addData("distance",distance );
           telemetry.addData("Control Hub Voltage", "%.2f V", voltage);
           telemetry.addData("turretPos",turretPos );

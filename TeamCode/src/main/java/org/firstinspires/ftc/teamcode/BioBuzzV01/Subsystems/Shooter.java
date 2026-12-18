@@ -70,7 +70,7 @@ public double TicksPerRev;
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //        Shooter.setPower(.7);
-        Shooter.setVelocity(0.7*2800* (1+ 0.04*(11.30
+        Shooter.setVelocity(0.7*2800* (1+ 0.025*(12.00
  - voltage)), AngleUnit.DEGREES);
     }
     public void overshootfar() {
@@ -83,7 +83,7 @@ public double TicksPerRev;
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //        Shooter.setPower(.7);
-        Shooter.setVelocity(0.7*2800* (1+ 0.04*(11.30 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.7*2800* (1+ 0.025*(12.00 - voltage)), AngleUnit.DEGREES);
     }
     public void far() {
 
@@ -94,34 +94,34 @@ public double TicksPerRev;
     public void overshootnearV(double voltage) {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.275 *2800* (1+ 0.04*(11.30 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.280 *2800* (1+ 0.025*(12.00 - voltage)), AngleUnit.DEGREES);
     }
     public void overshootnear() {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.275
+        Shooter.setVelocity(0.280
 *2800, AngleUnit.DEGREES);
     }
     public void fireballnearlow() {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.275 *2800, AngleUnit.DEGREES);
+        Shooter.setVelocity(0.280 *2800, AngleUnit.DEGREES);
     }
     public void fireballnearhigh() {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.275 *2800, AngleUnit.DEGREES);
+        Shooter.setVelocity(0.280 *2800, AngleUnit.DEGREES);
     }
     public void nearV(double voltage) {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Shooter.setVelocity(0.275 *2800* (1+ 0.04*(11.30 - voltage)), AngleUnit.DEGREES);
+        Shooter.setVelocity(0.280 *2800* (1+ 0.025*(12.00 - voltage)), AngleUnit.DEGREES);
     }
 
     public void near() {
 
 //        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            Shooter.setVelocity(0.275 *2800, AngleUnit.DEGREES);
+            Shooter.setVelocity(0.280 *2800, AngleUnit.DEGREES);
         }
 
 
