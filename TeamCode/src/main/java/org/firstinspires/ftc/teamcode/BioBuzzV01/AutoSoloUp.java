@@ -23,6 +23,7 @@ public class AutoSoloUp extends LinearOpMode {
     public ElapsedTime timer;
     private LynxModule controlHub;
     public double voltage = 0;
+    double targetvel = 0;
     MatchInformation matchInfo;
 
     @Override
@@ -65,17 +66,25 @@ public class AutoSoloUp extends LinearOpMode {
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
-        robot.pause(3000);
-        robot.shooter.nearV(voltage);
-        robot.pause(1000);
+        robot.pause(2000);
+
 
 //        // shoot four pollen
         //        shoot
         robot.shooter.nearV(voltage);
-        robot.pause(1000);
-        robot.thumbz.open();
         robot.pause(2000);
-        robot.thumbz.block();
+        robot.thumbz.open();
+        targetvel = robot.shooter.getVelocity();
+        timer.reset();
+        robot.thumbz.open();
+        while (timer.milliseconds() < 2000) {
+            if (robot.shooter.getVelocity() > targetvel) {
+                robot.shooter.setVelocity(.2);
+            } else { //<= targetvel
+                robot.shooter.setVelocity(1);
+            }
+        }
+        robot.shooter.nearV(voltage);
         robot.pause(500);
 
 
@@ -130,8 +139,17 @@ public class AutoSoloUp extends LinearOpMode {
         //        shoot
         robot.shooter.nearV(voltage);
         robot.pause(1000);
+        targetvel = robot.shooter.getVelocity();
+        timer.reset();
         robot.thumbz.open();
-        robot.pause(2000);
+        while (timer.milliseconds() < 2000) {
+            if (robot.shooter.getVelocity() > targetvel) {
+                robot.shooter.setVelocity(.2);
+            } else { //<= targetvel
+                robot.shooter.setVelocity(1);
+            }
+        }
+        robot.shooter.nearV(voltage);
         robot.thumbz.block();
         robot.pause(500);
 
@@ -178,8 +196,17 @@ public class AutoSoloUp extends LinearOpMode {
         //        shoot
         robot.shooter.nearV(voltage);
         robot.pause(1000);
+        targetvel = robot.shooter.getVelocity();
+        timer.reset();
         robot.thumbz.open();
-        robot.pause(2000);
+        while (timer.milliseconds() < 2000) {
+            if (robot.shooter.getVelocity() > targetvel) {
+                robot.shooter.setVelocity(.2);
+            } else { //<= targetvel
+                robot.shooter.setVelocity(1);
+            }
+        }
+        robot.shooter.nearV(voltage);
         robot.thumbz.block();
         robot.pause(500);
 

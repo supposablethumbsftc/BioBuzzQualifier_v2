@@ -154,6 +154,7 @@ public class AutoDownPark extends LinearOpMode {
                     robot.shooter.setVelocity(1);
                 }
             }
+            robot.shooter.nearV(voltage);
 //            robot.pause(2000);
             robot.thumbz.block();
             robot.pause(500);
@@ -232,6 +233,7 @@ public class AutoDownPark extends LinearOpMode {
                     } else { //<= targetvel
                         robot.shooter.setVelocity(1);
                     }
+                    robot.shooter.nearV(voltage);
 //            robot.pause(2000);
                     robot.thumbz.block();
                     robot.pause(500);

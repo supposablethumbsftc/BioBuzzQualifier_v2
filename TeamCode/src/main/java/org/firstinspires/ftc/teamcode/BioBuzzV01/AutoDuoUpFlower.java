@@ -28,6 +28,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
     public ElapsedTime timer;
     private LynxModule controlHub;
     public double voltage = 0;
+    double targetvel = 0;
     ElapsedTime Bang_Timer = new ElapsedTime();
     MatchInformation matchInfo;
 
@@ -81,11 +82,20 @@ public class AutoDuoUpFlower extends LinearOpMode {
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
-        robot.pause(3000);
-        robot.shooter.nearV(voltage);
-        robot.pause(1000);
-        robot.thumbz.open();
         robot.pause(2000);
+        robot.shooter.nearV(voltage);
+        robot.pause(2000);
+        targetvel = robot.shooter.getVelocity();
+        timer.reset();
+        robot.thumbz.open();
+        while (timer.milliseconds() < 2000) {
+            if (robot.shooter.getVelocity() > targetvel) {
+                robot.shooter.setVelocity(.2);
+            } else { //<= targetvel
+                robot.shooter.setVelocity(1);
+            }
+        }
+        robot.shooter.nearV(voltage);
         robot.thumbz.block();
         robot.pause(500);
 
@@ -114,7 +124,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
 //        robot.pause(500);
 
        // robot.shooter.stop();
-        robot.turret.setturretpos(.5);
+//        robot.turret.setturretpos(.5);
         // close Blockers
 
 //               Collect in corner
@@ -164,8 +174,17 @@ public class AutoDuoUpFlower extends LinearOpMode {
                 //        shoot
                 robot.shooter.nearV(voltage);
                 robot.pause(1000);
+                targetvel = robot.shooter.getVelocity();
+                timer.reset();
                 robot.thumbz.open();
-                robot.pause(2000);
+                while (timer.milliseconds() < 2000) {
+                    if (robot.shooter.getVelocity() > targetvel) {
+                        robot.shooter.setVelocity(.2);
+                    } else { //<= targetvel
+                        robot.shooter.setVelocity(1);
+                    }
+                }
+                robot.shooter.nearV(voltage);
                 robot.thumbz.block();
                 robot.pause(500);
 
@@ -225,13 +244,15 @@ public class AutoDuoUpFlower extends LinearOpMode {
         robot.pause(500);
         robot.shooter.nearV(voltage);
         */
-         */
+
             //Parking
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                             .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
-                            .splineToLinearHeading(new Pose2d(24, -94, Math.toRadians(0)), Math.toRadians(-90))
-                            .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(0))
+                            .splineToLinearHeading(new Pose2d(24, -90, Math.toRadians(0)), Math.toRadians(-90))
+                            .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(-90))
+                            .splineToLinearHeading(new Pose2d(48, -90, Math.toRadians(0)), Math.toRadians(0))
+                            .splineToLinearHeading(new Pose2d(45, -90, Math.toRadians(0)), Math.toRadians(180))
                             .build());
 
 
