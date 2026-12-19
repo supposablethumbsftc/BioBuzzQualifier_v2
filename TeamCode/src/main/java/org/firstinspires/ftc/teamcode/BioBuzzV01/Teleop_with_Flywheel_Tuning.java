@@ -265,7 +265,7 @@ public class Teleop_with_Flywheel_Tuning extends OpMode {
                                 }
                                 robot.turret.setturretpos(turretPos); // turn turret Left
                             } else { // already locked in
-                                robot.blinkins.red();
+                                //robot.blinkins.red();
                                 // hold position
                             }
                         } else if (gamepad2.dpad_left && (AprilTagID == 44 || AprilTagID == 43 || AprilTagID == 40 || AprilTagID == 39)) { //blue left goal
@@ -295,7 +295,7 @@ public class Teleop_with_Flywheel_Tuning extends OpMode {
                                 }
                                 robot.turret.setturretpos(turretPos); // turn turret Left
                             } else { // already locked in
-                                robot.blinkins.blue();
+                               // robot.blinkins.blue();
                                 // hold position
                             }
                         } else {

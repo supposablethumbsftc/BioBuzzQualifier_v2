@@ -19,7 +19,7 @@ public class CSRobotV01 {
     public Intake intake;
     public Transfer transfer;
     //public ElapsedTime timer;
-    public Blinkins blinkins;
+    public Lights lights;
     public Thumbz thumbz;
   //  public Liftlock liftlock;
     public Turret turret;
@@ -46,7 +46,7 @@ public class CSRobotV01 {
         turret = new Turret(hardwareMap,linearOpMode,timer);
         thumbz = new Thumbz(hardwareMap,linearOpMode,timer);
    //     liftlock = new Liftlock(hardwareMap,linearOpMode,timer);
-        blinkins = new Blinkins(hardwareMap,linearOpMode, timer);
+        lights = new Lights(hardwareMap,linearOpMode, timer);
         shooter = new Shooter(hardwareMap, linearOpMode, timer);
         hood = new Hood(hardwareMap,linearOpMode,timer);
         funnel = new Funnel(hardwareMap,linearOpMode,timer);
@@ -60,7 +60,7 @@ public class CSRobotV01 {
         subsystems.add(shooter);
         subsystems.add(hood);
         subsystems.add(funnel);
-        subsystems.add(blinkins);
+        subsystems.add(lights);
 
 
         init();

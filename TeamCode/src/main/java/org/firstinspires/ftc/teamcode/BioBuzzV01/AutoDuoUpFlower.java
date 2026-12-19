@@ -124,7 +124,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
 //        robot.pause(500);
 
        // robot.shooter.stop();
-//        robot.turret.setturretpos(.5);
+        robot.turret.setturretpos(.5);
         // close Blockers
 
 //               Collect in corner
@@ -225,7 +225,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
 //                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
                         .build());
         robot.pause(4000);
-
+        /*
         //        return to shoot
 
         Actions.runBlocking(
@@ -233,7 +233,7 @@ public class AutoDuoUpFlower extends LinearOpMode {
                         .splineToLinearHeading(new Pose2d(0, 0, Math.toRadians(0)), Math.toRadians(135))
                         .build());
         robot.funnel.off();
-        /*
+
 //                shoot
 
         robot.shooter.nearV(voltage);

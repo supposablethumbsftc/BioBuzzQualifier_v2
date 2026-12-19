@@ -83,6 +83,7 @@ public class Teleop extends OpMode {
     public void init() {
         matchInfo = new MatchInformation();
         robot = new CSRobotV01(hardwareMap, null, matchInfo);
+        robot.lights.setlightbar(.2800);
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.setPollRateHz(100);
         limelight.pipelineSwitch(5);
@@ -121,7 +122,7 @@ public class Teleop extends OpMode {
         handleTransfer();
         handleIntake();
         handleTelemetry();
-        handleBlinkinColors();
+        handleLightsColors();
         handleButtons();
         handleShooter();
         handleFunnel();
@@ -130,15 +131,15 @@ public class Teleop extends OpMode {
     }
 
 
-    private void handleBlinkinColors() {
-//        if (robot.intake.getSampleGreen()>900)
-//        robot.blinkins.yellow();
-//        else if (robot.intake.getSampleBlue()>500)
-//            robot.blinkins.blue();
-//        else if (robot.intake.getSampleRed()>500)
-//            robot.blinkins.red();
-//        else
-//            robot.blinkins.black();
+    private void handleLightsColors() {
+        if (robot.lights.getSampleGreen()>900)
+        robot.lights.setlightbar(.3325);
+//        else if (robot.lights.getSampleBlue()>500)
+//            robot.lights.();
+//        else if (robot.lights.getSampleRed()>500)
+//            robot.lights.();
+        else
+            robot.lights.setlightbar(.2800);
     }
 
     private void handleResetMotors() {
@@ -226,7 +227,7 @@ public class Teleop extends OpMode {
                                 }
                                 robot.turret.setturretpos(turretPos); // turn turret Left
                             } else { // already locked in
-                                robot.blinkins.red();
+                               // robot.lights.red();
                                 // hold position
                             }
                         } else if (gamepad2.dpad_left && (AprilTagID == 44 || AprilTagID == 43 || AprilTagID == 40 || AprilTagID == 39)) { //blue left goal
@@ -256,7 +257,7 @@ public class Teleop extends OpMode {
                                 }
                                 robot.turret.setturretpos(turretPos); // turn turret Left
                             } else { // already locked in
-                                robot.blinkins.blue();
+                               // robot.lights.blue();
                                 // hold position
                             }
                         } else {
@@ -358,12 +359,12 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.280;// * (1+ 0.05*(12.00 - voltage));
+            shootervelocity = 0.2885;// * (1+ 0.03*(12.00 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
         } else if (gamepad1.dpad_up||shooter_is_on_high) {
-            shootervelocity = 0.7;// * (1+ 0.05*(12.00 - voltage));
+            shootervelocity = 0.7;// * (1+ 0.03*(12.00 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_high = true;
@@ -375,7 +376,7 @@ public class Teleop extends OpMode {
                 robot.shooter.setVelocity(1);
             }
         } else { // !bangbang
-             robot.shooter.setVelocity(shootervelocity * (1 + 0.025 * (12.00 - voltage)));
+             robot.shooter.setVelocity(shootervelocity * (1 + 0.030 * (12.00 - voltage)));
 //             robot.shooter.setVelocity(shootervelocity);
          }
     }
@@ -396,7 +397,7 @@ public class Teleop extends OpMode {
     private void handleTelemetry() {
       //  telemetry.addData("Lift Position",robot.lift.currentLiftPosition );
           telemetry.addData("shooter velocity",shootervelocity );
-        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.025 * (12.00 - voltage)));
+        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.030 * (12.00 - voltage)));
           telemetry.addData("distance",distance );
           telemetry.addData("Control Hub Voltage", "%.2f V", voltage);
           telemetry.addData("turretPos",turretPos );

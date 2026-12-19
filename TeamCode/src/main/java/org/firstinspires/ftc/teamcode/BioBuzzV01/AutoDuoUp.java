@@ -120,7 +120,7 @@ public class AutoDuoUp extends LinearOpMode {
 //        robot.pause(500);
 
        // robot.shooter.stop();
-//        robot.turret.setturretpos(.5);
+        robot.turret.setturretpos(.5);
         // close Blockers
 
 //               Collect in corner

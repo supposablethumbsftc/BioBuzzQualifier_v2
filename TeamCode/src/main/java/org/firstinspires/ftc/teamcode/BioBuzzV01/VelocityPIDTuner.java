@@ -233,7 +233,7 @@ public class VelocityPIDTuner extends OpMode {
                                 } else { // lock in place
                                     robot.drivetrain.setSpeedForEachMotor(-0.5, -0.5, 0.5, 0.5); // hold position
                                         }
-                                robot.blinkins.red();
+                               // robot.blinkins.red();
                             } else if (gamepad2.dpad_left && AprilTagID == 20) { //blue left goal
                                 if (AprilTagTx > 5) {
                                     robot.drivetrain.setSpeedForEachMotor(.5, -.5, .5, -.5); // turn Right
@@ -242,9 +242,9 @@ public class VelocityPIDTuner extends OpMode {
                                 } else { // lock in place
                                     robot.drivetrain.setSpeedForEachMotor(-0.5, -0.5, 0.5, 0.5); // hold position
                                 }
-                                robot.blinkins.blue();
+                               // robot.blinkins.blue();
                             } else {
-                                robot.blinkins.black();
+                               // robot.blinkins.black();
                                 robot.drivetrain.setSpeedForEachMotor(0, 0, 0, 0);
                             }
                             telemetry.update();
