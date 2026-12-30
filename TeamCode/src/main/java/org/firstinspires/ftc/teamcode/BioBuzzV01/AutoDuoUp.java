@@ -79,9 +79,9 @@ public class AutoDuoUp extends LinearOpMode {
         robot.turret.setturretpos(.01);
         robot.intake.takein();
         robot.transfer.takein();
-        robot.pause(2000);
+        robot.pause(1000);
         robot.shooter.nearV(voltage);
-        robot.pause(2000);
+        robot.pause(2500);
         targetvel = robot.shooter.getVelocity();
         timer.reset();
         robot.thumbz.open();
@@ -93,7 +93,7 @@ public class AutoDuoUp extends LinearOpMode {
             }    }
         robot.shooter.nearV(voltage);
         robot.thumbz.block();
-        robot.pause(500);
+        robot.pause(250);
 
 //// shoot four pollen
 //        robot.thumbz.open();
@@ -166,10 +166,10 @@ public class AutoDuoUp extends LinearOpMode {
 
             if (tagfound) {
                 robot.turret.setturretpos(0.01);
-                robot.pause(1000);
+                robot.pause(400);
                 //        shoot
                 robot.shooter.nearV(voltage);
-                robot.pause(1000);
+                robot.pause(400);
                 targetvel = robot.shooter.getVelocity();
                 timer.reset();
                 robot.thumbz.open();
@@ -181,7 +181,7 @@ public class AutoDuoUp extends LinearOpMode {
                     }    }
                 robot.shooter.nearV(voltage);
                 robot.thumbz.block();
-                robot.pause(500);
+                robot.pause(250);
 
 //                robot.thumbz.open();
 //

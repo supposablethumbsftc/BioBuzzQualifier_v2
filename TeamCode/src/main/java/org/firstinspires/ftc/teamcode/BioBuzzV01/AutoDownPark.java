@@ -132,9 +132,8 @@ public class AutoDownPark extends LinearOpMode {
 //                telemetry.update();
 //            }
 //        }
-
         if (tagfound) {
-            robot.turret.setturretpos(.99);
+            robot.turret.setturretpos(.96);
             robot.intake.takein();
             robot.transfer.takein();
             robot.pause(1000);
@@ -192,7 +191,7 @@ public class AutoDownPark extends LinearOpMode {
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                             // .splineToLinearHeading(new Pose2d(0,-4,Math.toRadians(0)), Math.toRadians(90))
-                            .splineToLinearHeading(new Pose2d(0, 14, Math.toRadians(-90)), Math.toRadians(45))
+                            .splineToLinearHeading(new Pose2d(5, 20, Math.toRadians(-90)), Math.toRadians(45))
 //                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
                             .build());
 
@@ -200,7 +199,7 @@ public class AutoDownPark extends LinearOpMode {
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
                             // .splineToLinearHeading(new Pose2d(0,-4,Math.toRadians(0)), Math.toRadians(90))
-                            .splineToLinearHeading(new Pose2d(17, 14, Math.toRadians(-90)), Math.toRadians(45))
+                            .splineToLinearHeading(new Pose2d(17, 20, Math.toRadians(-90)), Math.toRadians(45))
                             .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
                             .build());
             robot.pause(3000);
@@ -209,7 +208,8 @@ public class AutoDownPark extends LinearOpMode {
 
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                            .splineToLinearHeading(new Pose2d(0, 14, Math.toRadians(-90)), Math.toRadians(45))
+                            .splineToLinearHeading(new Pose2d(5, 20, Math.toRadians(-90)), Math.toRadians(45))
+                            .splineToLinearHeading(new Pose2d(0, 20, Math.toRadians(-90)), Math.toRadians(45))
                             .build());
             robot.funnel.off();
 //                far shot

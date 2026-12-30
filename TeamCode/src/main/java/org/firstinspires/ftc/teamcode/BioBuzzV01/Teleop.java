@@ -202,7 +202,7 @@ public class Teleop extends OpMode {
                         telemetry.addData("turret offset","turrent offset %.2f",turretoffset);
                         if (gamepad2.dpad_right && (AprilTagID == 31 || AprilTagID == 32 || AprilTagID == 35 || AprilTagID == 36)) {  //red right goal
                             if (gamepad2.dpad_up) {
-                                shootervelocity = 0.29 * (1 + 0.0025 * (distance - 140));
+                                shootervelocity = 0.29 * (1 + 0.003 * (distance - 140));
 //                                telemetry.addData("Shooter", "Velocity %.4f", shootervelocity);
 //                                robot.shooter.setVelocity(shootervelocity);
                             }
@@ -359,12 +359,12 @@ public class Teleop extends OpMode {
             shooter_is_on_low = false;
             shooter_is_on_high = false;
         } else if (gamepad1.dpad_down||shooter_is_on_low) {
-            shootervelocity = 0.2885;// * (1+ 0.03*(12.00 - voltage));
+            shootervelocity = 0.287;// * (1+ 0.031*(12.2 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_low = true;
         } else if (gamepad1.dpad_up||shooter_is_on_high) {
-            shootervelocity = 0.7;// * (1+ 0.03*(12.00 - voltage));
+            shootervelocity = 0.7;// * (1+ 0.03125*(12.2 - voltage));
 //            robot.shooter.setVelocity(shootervelocity);
             shooter_is_on = true;
             shooter_is_on_high = true;
@@ -376,7 +376,7 @@ public class Teleop extends OpMode {
                 robot.shooter.setVelocity(1);
             }
         } else { // !bangbang
-             robot.shooter.setVelocity(shootervelocity * (1 + 0.030 * (12.00 - voltage)));
+             robot.shooter.setVelocity(shootervelocity * (1 + 0.031 * (12.3 - voltage)));
 //             robot.shooter.setVelocity(shootervelocity);
          }
     }
@@ -397,7 +397,7 @@ public class Teleop extends OpMode {
     private void handleTelemetry() {
       //  telemetry.addData("Lift Position",robot.lift.currentLiftPosition );
           telemetry.addData("shooter velocity",shootervelocity );
-        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.030 * (12.00 - voltage)));
+        telemetry.addData("shooter adjusted velocity",shootervelocity * (1 + 0.031 * (12.2 - voltage)));
           telemetry.addData("distance",distance );
           telemetry.addData("Control Hub Voltage", "%.2f V", voltage);
           telemetry.addData("turretPos",turretPos );
