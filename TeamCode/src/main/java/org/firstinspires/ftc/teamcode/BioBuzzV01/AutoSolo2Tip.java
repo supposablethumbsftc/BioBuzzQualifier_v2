@@ -163,9 +163,12 @@ public class AutoSolo2Tip extends LinearOpMode {
             //Drive to far side
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(30,-48,Math.toRadians(0)), Math.toRadians(-110))
-                        .splineToLinearHeading(new Pose2d(24,-98,Math.toRadians(0)), Math.toRadians(-90))
-                        .splineToLinearHeading(new Pose2d(8,-118,Math.toRadians(15)), Math.toRadians(-180))
+                        .strafeToLinearHeading(new Vector2d(30,-48), Math.toRadians(0))
+                        .strafeToLinearHeading(new Vector2d(24,-98), Math.toRadians(0))
+                        .strafeToLinearHeading(new Vector2d(8,-118), Math.toRadians(0))
+//                        .splineToLinearHeading(new Pose2d(30,-48,Math.toRadians(0)), Math.toRadians(-110))
+//                        .splineToLinearHeading(new Pose2d(24,-98,Math.toRadians(0)), Math.toRadians(-90))
+//                        .splineToLinearHeading(new Pose2d(8,-118,Math.toRadians(15)), Math.toRadians(-180))
                         .build());
 
             //shoot far side #1
@@ -190,28 +193,24 @@ public class AutoSolo2Tip extends LinearOpMode {
 
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(5, -98, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(8, -98, Math.toRadians(-90)), Math.toRadians(45))
                         .build());
 
         robot.funnel.on();
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(17, -98, Math.toRadians(-90)), Math.toRadians(45))
-                        .splineToLinearHeading(new Pose2d(17, -116, Math.toRadians(-90)), Math.toRadians(-90))
-                        .build());
-        robot.pause(3000);
-        //        return to shoot
-        Actions.runBlocking(
-                boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(5, -98, Math.toRadians(-90)), Math.toRadians(45))
-                        .splineToLinearHeading(new Pose2d(0, -98, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(4, -98, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(4, -116, Math.toRadians(-90)), Math.toRadians(-90))
+                        .stopAndAdd(new SleepAction(3))
+                        .splineToLinearHeading(new Pose2d(4, -98, Math.toRadians(-90)), Math.toRadians(45))
+                        .splineToLinearHeading(new Pose2d(8, -98, Math.toRadians(-90)), Math.toRadians(45))
                         .build());
         robot.funnel.off();
 //                move back for far shot
         Actions.runBlocking(
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
 //                        .splineToLinearHeading(new Pose2d(17, 12, Math.toRadians(-90)), Math.toRadians(45))
-                        .splineToLinearHeading(new Pose2d(0, -118, Math.toRadians(0)), Math.toRadians(180))
+                        .splineToLinearHeading(new Pose2d(8, -118, Math.toRadians(0)), Math.toRadians(180))
                         .build());
         //shoot far side #2
         robot.turret.setturretpos(.96);
@@ -233,21 +232,20 @@ public class AutoSolo2Tip extends LinearOpMode {
         robot.funnel.on();
         //move to collect form far flower
         Actions.runBlocking(
+
                 boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(24,-98,Math.toRadians(0)), Math.toRadians(-90))
-                        .splineToLinearHeading(new Pose2d(30,-48,Math.toRadians(0)), Math.toRadians(-70))
-                        .splineToLinearHeading(new Pose2d(46, -0, Math.toRadians(0)), Math.toRadians(-45))
-//                        .splineToLinearHeading(new Pose2d(17, 2, Math.toRadians(-90)), Math.toRadians(-90))
+                        .strafeToLinearHeading(new Vector2d(48,-46), Math.toRadians(0))
+                        .strafeToLinearHeading(new Vector2d(28,-46), Math.toRadians(0))
+                        .stopAndAdd(new SleepAction(3))
+                        .strafeToLinearHeading(new Vector2d(48,-46), Math.toRadians(0))
+                        .strafeToLinearHeading(new Vector2d(48,-98), Math.toRadians(0))
+                        .strafeToLinearHeading(new Vector2d(8,-118), Math.toRadians(0))
+//                            .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
+//                            .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(-90))
+//                            .splineToLinearHeading(new Pose2d(48, -90, Math.toRadians(0)), Math.toRadians(0))
+//                            .splineToLinearHeading(new Pose2d(45, -90, Math.toRadians(0)), Math.toRadians(180))
                         .build());
-        robot.pause(4000);
-        //move back
-        Actions.runBlocking(
-                boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                        .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
-                        .splineToLinearHeading(new Pose2d(30,-48,Math.toRadians(0)), Math.toRadians(-110))
-                        .splineToLinearHeading(new Pose2d(24,-98,Math.toRadians(0)), Math.toRadians(-90))
-                        .splineToLinearHeading(new Pose2d(8,-118,Math.toRadians(15)), Math.toRadians(-180))
-                        .build());
+
         //shoot far side #3
         robot.turret.setturretpos(.96);
         robot.pause(400);
@@ -269,10 +267,12 @@ public class AutoSolo2Tip extends LinearOpMode {
             //Parking
             Actions.runBlocking(
                     boxermechanumdrive.actionBuilder(boxermechanumdrive.localizer.getPose())
-                            .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
-                            .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(-90))
-                            .splineToLinearHeading(new Pose2d(48, -90, Math.toRadians(0)), Math.toRadians(0))
-                            .splineToLinearHeading(new Pose2d(45, -90, Math.toRadians(0)), Math.toRadians(180))
+                            .strafeToLinearHeading(new Vector2d(48,-90), Math.toRadians(0))
+                            .strafeToLinearHeading(new Vector2d(45,-90), Math.toRadians(0))
+//                            .splineToLinearHeading(new Pose2d(28, -48, Math.toRadians(0)), Math.toRadians(-60))
+//                            .splineToLinearHeading(new Pose2d(40, -90, Math.toRadians(0)), Math.toRadians(-90))
+//                            .splineToLinearHeading(new Pose2d(48, -90, Math.toRadians(0)), Math.toRadians(0))
+//                            .splineToLinearHeading(new Pose2d(45, -90, Math.toRadians(0)), Math.toRadians(180))
                             .build());
 
 
