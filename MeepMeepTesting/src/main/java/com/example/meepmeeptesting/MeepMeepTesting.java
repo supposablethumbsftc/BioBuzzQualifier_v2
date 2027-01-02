@@ -41,7 +41,8 @@ public class MeepMeepTesting {
 //                .splineToLinearHeading(new Pose2d(35, 18, Math.toRadians(0)), Math.toRadians(135))
                 .splineToLinearHeading(new Pose2d(53, 22, Math.toRadians(0)), Math.toRadians(0))
                 .waitSeconds(3.0)
-                .splineToLinearHeading(new Pose2d(45, 18, Math.toRadians(0)), Math.atan2(18-22, 45-53))
+//                .lineToX(45)
+//                .splineToLinearHeading(new Pose2d(45, 18, Math.toRadians(0)), Math.atan2(18-22, 45-53))
                 .splineToLinearHeading(new Pose2d(45, 22, Math.toRadians(0)), Math.atan2(22-18, 55-45))
 
                 // Move back for far shot
@@ -51,12 +52,11 @@ public class MeepMeepTesting {
                 .waitSeconds(3.05)
 
                 // Move to collect from far flower
-                .splineToConstantHeading(new Vector2d(10, 42), Math.atan2(42-22, -17- 55))
-                .splineToConstantHeading(new Vector2d(-17, 42), Math.atan2(62-42, -17 - 10))
+                .splineToConstantHeading(new Vector2d(-23, 42), Math.atan2(42-22, -23- 55))
+                .splineToConstantHeading(new Vector2d(-23,60.5), Math.toRadians(90))
+//                .splineToConstantHeading(new Vector2d(0, 42), Math.atan2(43-42, 0 - 10))
                 .waitSeconds(3.0)
-                .lineToY(62)
-                .lineToY(42)
-                .splineToConstantHeading(new Vector2d(35, 42), Math.atan2(42 - 42, 35 - -17))
+                .splineToConstantHeading(new Vector2d(35, 42), Math.atan2(35 - (-23),35 - (-23)))
                 .splineToConstantHeading(new Vector2d(45, 32), Math.atan2(32 - 42, 45 - 35))
                 .splineToConstantHeading(new Vector2d(55, 22), Math.atan2(0, 55- 45))
 
